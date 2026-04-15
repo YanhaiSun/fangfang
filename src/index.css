@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "MyFont";
+  src: url("/font/font.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-bg: #1a0a10;
+  --color-accent: #f43f5e;
+  --color-rose: #fb7185;
+  --color-gold: #d4a574;
+  --color-text-main: #fef2f4;
+  --color-text-dim: rgba(254, 242, 244, 0.6);
+
+  --font-sans: "MyFont", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "MyFont", serif;
+  --font-display: "MyFont", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text-main;
+    font-family: var(--font-sans);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.romantic-glow {
+  text-shadow: 0 0 40px rgba(244, 63, 94, 0.5), 0 0 80px rgba(244, 63, 94, 0.3);
+}
+
+.golden-glow {
+  text-shadow: 0 0 20px rgba(212, 165, 116, 0.4);
+}
+
+.card-glow {
+  box-shadow:
+    0 0 60px rgba(244, 63, 94, 0.15),
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.heart-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.pulse-soft {
+  animation: pulseSoft 3s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.gradient-border {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.3), rgba(212, 165, 116, 0.3));
+  padding: 1px;
+}
+
+.gradient-border-inner {
+  background: rgba(26, 10, 16, 0.95);
+}
+
+.background-romantic {
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(244, 63, 94, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(251, 113, 133, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(212, 165, 116, 0.05) 0%, transparent 70%);
+}
+
+.background-grid {
+  background-image:
+    linear-gradient(rgba(244, 63, 94, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 63, 94, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
